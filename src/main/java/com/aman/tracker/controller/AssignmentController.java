@@ -1,5 +1,6 @@
 package com.aman.tracker.controller;
 
+import com.aman.tracker.service.AssignmentService;
 import com.aman.tracker.model.Assignment;
 import com.aman.tracker.repository.AssignmentRepository;
 import org.springframework.http.ResponseEntity;
@@ -12,10 +13,27 @@ import java.util.List;
 public class AssignmentController {
 
     private final AssignmentRepository assignmentRepository;
+    private final AssignmentService assignmentService;
 
-    public AssignmentController(AssignmentRepository assignmentRepository) {
+    public AssignmentController(AssignmentRepository assignmentRepository, AssignmentService assignmentService) {
         this.assignmentRepository = assignmentRepository;
+        this.assignmentService = assignmentService;
     }
+    @GetMapping("/overdue")
+    public List<Assignment> getOverdue() {
+        return assignmentService.getOverdue();
+    }
+
+    @GetMapping("/upcoming")
+    public List<Assignment> getUpcoming(@RequestParam(defaultValue = "7") int days) {
+        return assignmentService.getUpcoming(days);
+    }
+
+    @GetMapping("/prioritized")
+    public List<Assignment> getPrioritized() {
+        return assignmentService.getPrioritized();
+    }
+    
 
     @GetMapping
     public List<Assignment> getAll() {
